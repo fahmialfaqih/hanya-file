@@ -1,0 +1,52 @@
+public static void perkalianMatriks(Scanner input) {
+    // 1. Input ordo matriks
+    System.out.print("Baris A: "); int barisA = input.nextInt();
+    System.out.print("Kolom A: "); int kolomA = input.nextInt();
+    System.out.print("Baris B: "); int barisB = input.nextInt();
+    System.out.print("Kolom B: "); int kolomB = input.nextInt();
+
+    // 2. Cek syarat wajib: kolom A harus sama dengan baris B
+    if (kolomA != barisB) {
+        System.out.println("Error: Kolom A harus sama dengan Baris B!");
+        return;
+    }
+
+    // 3. Buat array 2D dinamis sesuai input
+    int[][] A = new int[barisA][kolomA];
+    int[][] B = new int[barisB][kolomB];
+    int[][] C = new int[barisA][kolomB]; // Ukuran hasil selalu barisA x kolomB
+
+    // 4. Isi elemen Matriks A
+    System.out.println("Input Matriks A:");
+    for (int i = 0; i < barisA; i++) {
+        for (int j = 0; j < kolomA; j++) {
+            A[i][j] = input.nextInt();
+        }
+    }
+
+    // 5. Isi elemen Matriks B
+    System.out.println("Input Matriks B:");
+    for (int i = 0; i < barisB; i++) {
+        for (int j = 0; j < kolomB; j++) {
+            B[i][j] = input.nextInt();
+        }
+    }
+
+    // 6. Hitung perkalian (Baris A x Kolom B)
+    for (int i = 0; i < barisA; i++) {
+        for (int j = 0; j < kolomB; j++) {
+            for (int k = 0; k < kolomA; k++) {
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+
+    // 7. Cetak hasil
+    System.out.println("Hasil Matriks C (" + barisA + "x" + kolomB + "):");
+    for (int i = 0; i < barisA; i++) {
+        for (int j = 0; j < kolomB; j++) {
+            System.out.print(C[i][j] + "\t");
+        }
+        System.out.println();
+    }
+}
