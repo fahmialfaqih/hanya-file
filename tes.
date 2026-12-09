@@ -1,0 +1,145 @@
+import java.util.Scanner;
+
+public class KasirKafe {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // 1. Penyimpanan Data Menu (Array 1D)
+        String[] namaMenu = {"Kopi Hitam", "Latte", "Matcha", "Roti Bakar"};
+        int[] hargaMenu = {10000, 18000, 20000, 15000};
+
+        int totalBelanja = 0;
+        int pilihan = -1;
+
+        // 2. Menu Utama Berulang (while & switch-case)
+        while (pilihan != 0) {
+            System.out.println("\n=== APLIKASI KASIR KAFE ===");
+            System.out.println("1. Tampilkan Daftar Menu");
+            System.out.println("2. Tambah Pesanan");
+            System.out.println("3. Cari Menu");
+            System.out.println("4. Checkout & Bayar");
+            System.out.println("0. Keluar");
+            System.out.print("Pilih menu: ");
+            pilihan = input.nextInt();
+            input.nextLine(); // Membersihkan sisa baris baru (newline)
+
+            switch (pilihan) {
+                case 1:
+                    tampilkanMenu(namaMenu, hargaMenu);
+                    break;
+                case 2:
+                    totalBelanja += tambahPesanan(namaMenu, hargaMenu, input);
+                    System.out.println("Total belanja saat ini: Rp" + totalBelanja);
+                    break;
+                case 3:
+                    cariMenu(namaMenu, hargaMenu, input);
+                    break;
+                case 4:
+                    if (totalBelanja == 0) {
+                        System.out.println("Belum ada pesanan. Silakan tambah pesanan dulu.");
+                    } else {
+                        checkoutDanBayar(totalBelanja, input);
+                        totalBelanja = 0; // Reset total belanja setelah transaksi selesai
+                    }
+                    break;
+                case 0:
+                    System.out.println("Terima kasih telah menggunakan aplikasi ini!");
+                    break;
+                default:
+                    System.out.println("Pilihan tidak valid, silakan coba lagi.");
+            }
+        }
+
+        input.close();
+    }
+
+    // Method void: Menu 1 (Tampilkan Daftar Menu)
+    public static void tampilkanMenu(String[] nama, int[] harga) {
+        System.out.println("\n--- DAFTAR MENU ---");
+        for (int i = 0; i < nama.length; i++) {
+            System.out.println((i + 1) + ". " + nama[i] + " - Rp" + harga[i]);
+        }
+    }
+
+    // Method return: Menghitung subtotal pesanan
+    public static int hitungSubtotal(int harga, int jumlah) {
+        return harga * jumlah;
+    }
+
+    // Method return: Menu 2 (Tambah Pesanan)
+    public static int tambahPesanan(String[] nama, int[] harga, Scanner input) {
+        tampilkanMenu(nama, harga);
+        System.out.print("Masukkan nomor menu: ");
+        int nomor = input.nextInt();
+
+        if (nomor < 1 || nomor > nama.length) {
+            System.out.println("Nomor menu tidak ditemukan.");
+            return 0;
+        }
+
+        System.out.print("Masukkan jumlah beli: ");
+        int jumlah = input.nextInt();
+
+        if (jumlah <= 0) {
+            System.out.println("Jumlah beli harus lebih dari 0.");
+            return 0;
+        }
+
+        int subtotal = hitungSubtotal(harga[nomor - 1], jumlah);
+        System.out.println("Berhasil ditambah: " + nama[nomor - 1] + " x" + jumlah + " = Rp" + subtotal);
+        return subtotal;
+    }
+
+    // Method void: Menu 3 (Cari Menu)
+    public static void cariMenu(String[] nama, int[] harga, Scanner input) {
+        System.out.print("\nMasukkan kata kunci nama menu: ");
+        String kataKunci = input.nextLine();
+        boolean ditemukan = false;
+
+        System.out.println("--- HASIL PENCARIAN ---");
+        for (int i = 0; i < nama.length; i++) {
+            if (nama[i].toLowerCase().contains(kataKunci.toLowerCase())) {
+                System.out.println((i + 1) + ". " + nama[i] + " - Rp" + harga[i]);
+                ditemukan = true;
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Menu \"" + kataKunci + "\" tidak ditemukan.");
+        }
+    }
+
+    // Method return: Menghitung diskon 10% jika total belanja >= Rp50.000
+    public static int hitungDiskon(int totalBelanja) {
+        if (totalBelanja >= 50000) {
+            return (int) (totalBelanja * 0.10);
+        }
+        return 0;
+    }
+
+    // Method void: Menu 4 (Checkout & Bayar)
+    public static void checkoutDanBayar(int totalBelanja, Scanner input) {
+        int diskon = hitungDiskon(totalBelanja);
+        int totalAkhir = totalBelanja - diskon;
+
+        System.out.println("\n--- CHECKOUT & BAYAR ---");
+        System.out.println("Total Belanja : Rp" + totalBelanja);
+        System.out.println("Diskon (10%)  : Rp" + diskon);
+        System.out.println("Total Akhir   : Rp" + totalAkhir);
+
+        int uangBayar;
+        while (true) {
+            System.out.print("Masukkan uang pembayaran: Rp");
+            uangBayar = input.nextInt();
+            if (uangBayar >= totalAkhir) {
+                break;
+            }
+            System.out.println("Uang tidak cukup! Minimal Rp" + totalAkhir);
+        }
+
+        int kembalian = uangBayar - totalAkhir;
+        System.out.println("Kembalian     : Rp" + kembalian);
+        System.out.println("Pembayaran berhasil!");
+    }
+}
